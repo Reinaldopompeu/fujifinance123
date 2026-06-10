@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuji Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20260609-dashboard-two-bars-restored-1" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg class="fuji-logo" viewBox="0 0 40 40" role="img">
+            <circle cx="20" cy="20" r="15" />
+            <path d="M8 29 17.5 16.5 22 23 25 19 32 29Z" />
+            <path d="M17.5 16.5 20.2 20.4 18.2 20.1 16.8 22.2 15.2 19.6Z" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>FUJI FINANCE</strong>
+          <span>ERP financeiro</span>
+        </div>
+      </div>
+
+      <section class="empresa-block">
+        <p>EMPRESA ATIVA</p>
+        <strong>Nova Aurora Serviços Ltda.</strong>
+        <span>18.845.490/0001-30</span>
+      </section>
+
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-item" data-view="dashboard" type="button">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item active" data-view="lancamento" type="button">
+          <span class="nav-icon">＋</span>
+          <span>Lançamentos</span>
+        </button>
+        <button class="nav-item" data-view="download" type="button">
+          <span class="nav-icon">⇩</span>
+          <span>Banco de Dados</span>
+        </button>
+        <button class="nav-item" data-view="configuracoes" type="button">
+          <span class="nav-icon">⚙</span>
+          <span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-secondary" type="button">Tema</button>
+        <button class="btn-secondary" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="content-header">
+        <div class="title-block">
+          <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb">Financeiro / Lançamentos / Novo lançamento</nav>
+          <p class="page-label">SISTEMA FINANCEIRO</p>
+          <h1 id="page-title">Novo lançamento</h1>
+        </div>
+        <button class="btn-primary header-action" data-view="lancamento" type="button">＋ Novo lançamento</button>
+      </header>
+
+      <section id="view-dashboard" class="view">
+        <div class="dashboard-empty">
+          <p class="section-label">VISÃO GERAL</p>
+          <h2>Resumo financeiro</h2>
+          <p>Acompanhe seus indicadores principais na tela de lançamentos.</p>
+        </div>
+      </section>
+
+      <section id="view-lancamento" class="view active clean-launch">
+        <div class="entry-form-card">
+          <div class="entry-form-grid">
+            <label class="entry-field">
+              <span>DATA</span>
+              <input id="data" type="date" />
+            </label>
+            <label class="entry-field">
+              <span>FLUXO</span>
+              <select id="fluxo">
+                <option value="">Selecione</option>
+              </select>
+            </label>
+            <div class="entry-field menu-field">
+              <span>ORIGEM</span>
+              <button id="origem" class="field-trigger" type="button">Selecione</button>
+              <div id="origem-menu" class="field-menu"></div>
+            </div>
+            <div class="entry-field menu-field">
+              <span>DESTINO</span>
+              <button id="destino" class="field-trigger" type="button">Selecione</button>
+              <div id="destino-menu" class="field-menu"></div>
+            </div>
+            <label class="entry-field is-hidden">
+              <span>DÉBITO</span>
+              <input id="debito" type="text" readonly />
+            </label>
+            <label class="entry-field is-hidden">
+              <span>CRÉDITO</span>
+              <input id="credito" type="text" readonly />
+            </label>
+            <label class="entry-field">
+              <span>VALOR</span>
+              <input id="valor" type="text" inputmode="decimal" placeholder="R$ 0,00" />
+            </label>
+            <label class="entry-field entry-field-full">
+              <span>HISTÓRICO</span>
+              <textarea id="historico" rows="1" maxlength="34" placeholder="Descreva o lançamento financeiro..."></textarea>
+            </label>
+          </div>
+          <div class="entry-actions">
+            <button id="limpar" class="btn-secondary entry-clear" type="button">⌁ Limpar</button>
+            <button id="adicionar" class="btn-primary" type="button" disabled>＋ Adicionar lançamento</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-partidas" class="view"></section>
+      <section id="view-relatorio" class="view"></section>
+      <section id="view-download" class="view">
+        <div class="download-card">
+          <div class="download-filter">
+            <label>
+              <span>Data inicial</span>
+              <input id="download-start" type="date" />
+            </label>
+            <label>
+              <span>Data final</span>
+              <input id="download-end" type="date" />
+            </label>
+            <label>
+              <span>Categoria</span>
+              <select id="download-category">
+                <option value="">Todas as categorias</option>
+              </select>
+            </label>
+            <label>
+              <span>Subcategoria</span>
+              <select id="download-subcategory">
+                <option value="">Todas as subcategorias</option>
+              </select>
+            </label>
+            <button id="baixar-pdf" class="download-option download-option-inline" type="button">▤ <span>Baixar PDF</span></button>
+            <button id="baixar-excel" class="download-option download-option-inline" type="button">▦ <span>Baixar Excel</span></button>
+          </div>
+          <p class="download-hint">Informe um período, como 01/01/2026 a 31/01/2026, ou deixe em branco para baixar tudo.</p>
+        </div>
+        <div id="download-preview" class="download-preview"></div>
+      </section>
+      <section id="view-configuracoes" class="view">
+        <div id="company-settings"></div>
+      </section>
+    </main>
+
+    <script src="script.js?v=20260609-pdf-pagination-1"></script>
+  </body>
+</html>
